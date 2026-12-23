@@ -219,6 +219,50 @@
     <p>© 2026 All Rights Reserved.</p>
 
 </footer>
+<section style="background:#eaf3ff; padding:30px; text-align:center;">
+  <h2>Book a Plumbing Service</h2>
+  <p>Tell us what plumbing service you need.</p>
 
+  <input id="customer" type="text"
+  placeholder="Your Name"
+  style="padding:12px; width:90%; margin:8px;">
+
+  <input id="location" type="text"
+  placeholder="Your Location"
+  style="padding:12px; width:90%; margin:8px;">
+
+  <textarea id="problem"
+  placeholder="Describe your plumbing problem"
+  style="padding:12px; width:90%; margin:8px;"></textarea>
+
+  <br><br>
+
+  <button onclick="bookService()"
+  style="background:#063970; color:white; padding:14px 25px; border:0; border-radius:8px;">
+    Send Booking on WhatsApp
+  </button>
+</section>
+
+<script>
+function bookService() {
+  let name = document.getElementById("customer").value;
+  let location = document.getElementById("location").value;
+  let problem = document.getElementById("problem").value;
+
+  if (!name || !location || !problem) {
+    alert("Please fill in all the fields.");
+    return;
+  }
+
+  let message = "Hello Naheem Plumbing Services. My name is "
+  + name + ". My location is " + location
+  + ". My plumbing problem is: " + problem;
+
+  let phone = "2347087362738";
+
+  window.open("https://wa.me/" + phone +
+  "?text=" + encodeURIComponent(message));
+}
+</script>
 </body>
 </html>
